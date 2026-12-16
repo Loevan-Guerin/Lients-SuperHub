@@ -58,11 +58,17 @@ h1{font-size:22px;margin:0}.nmw{margin:10px 0 4px}.desc{font-size:13px;line-heig
 .add{display:flex;width:max-content;align-items:center;gap:10px;margin:24px auto 6px;background:rgba(255,255,255,.1);border:1.5px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font:700 14px Montserrat;cursor:pointer}
 .add i{display:inline-flex;width:22px;height:22px;border:2px solid #fff;border-radius:50%;align-items:center;justify-content:center;font-style:normal}
 .music{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px;border-radius:18px;color:#fff;text-decoration:none;font-size:15px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.2)}
+.it{position:relative}
+.lk{--tint:255,255,255;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:10px;border-radius:22px;color:#fff;text-decoration:none;font-size:16px;
+background:linear-gradient(160deg,rgba(var(--tint),.24),rgba(var(--tint),.07) 55%,rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.24);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.18),0 8px 22px rgba(0,0,0,.28),0 0 22px rgba(var(--tint),.16);transition:transform .12s ease,box-shadow .12s ease}
+.lk::after{content:"";position:absolute;left:8%;right:8%;top:0;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(rgba(255,255,255,.22),transparent);pointer-events:none}
+.lk:active{transform:scale(.96);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px rgba(0,0,0,.3)}
+.k-spotify{--tint:29,185,84}.k-deezer{--tint:162,56,255}.k-apple{--tint:250,36,60}.k-sc{--tint:255,85,0}.k-yt,.k-ytm{--tint:255,0,0}.k-insta{--tint:214,41,118}.k-tiktok{--tint:37,244,238}
 .lk svg{width:26px;height:26px;flex:none}
 .n-spotify{font-weight:800;letter-spacing:-.3px}.n-deezer{font-weight:800;letter-spacing:1px}.n-apple{font-weight:500}.n-sc{font-weight:700;color:#ff8a3a}.n-gen{font-weight:600}
 .sep{border:0;border-top:2px solid var(--line);margin:24px 30px}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.soc .lk{width:58px;min-height:58px;padding:0}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.soc .lk{width:58px;min-height:58px;padding:0;border-radius:20px}
 .list .music{grid-template-columns:1fr}.list .music .lk{min-height:68px;font-size:19px}.list .music .lk svg{width:34px;height:34px}.list .soc .lk{width:70px;min-height:70px}.list .soc .lk svg{width:32px;height:32px}
 .row2{display:flex;gap:8px;margin-top:20px}.row2 input{flex:1}
 input[type=checkbox]{width:auto;padding:0;accent-color:#fff;flex:none}
@@ -204,7 +210,7 @@ function page(){
  const adm=mode==='adm',R=A.release,L=A.links;
  document.title=A.name||'LIENTS SUPER HUB';if(adm)noidx();
  const E=adm?' contenteditable="true" onblur="sv(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur()}"':'';
- const it=(l,i)=>'<div class="it"><a class="lk" '+(adm?'href="#" onclick="editL('+i+');return false"':'href="'+esc(l.u||'#')+'" target="_blank" rel="noopener"')+'>'+(l.k==='gen'?fav(l.u):logo(l.k))+(l.z==='btn'?'<span class="'+(NC[l.k]||'n-gen')+'">'+esc(l.n)+'</span>':'')+'</a></div>';
+ const it=(l,i)=>'<div class="it"><a class="lk k-'+l.k+'" '+(adm?'href="#" onclick="editL('+i+');return false"':'href="'+esc(l.u||'#')+'" target="_blank" rel="noopener"')+'>'+(l.k==='gen'?fav(l.u):logo(l.k))+(l.z==='btn'?'<span class="'+(NC[l.k]||'n-gen')+'">'+esc(l.n)+'</span>':'')+'</a></div>';
  const bt=L.map((l,i)=>l.z==='btn'?it(l,i):'').join(''),ic=L.map((l,i)=>l.z==='ico'?it(l,i):'').join('')+(A.contact_email?'<div class="it"><a class="lk" href="mailto:'+esc(A.contact_email)+'">'+ICON.mail+'</a></div>':'');
  let h='<button class="ic nb share" onclick="share()">'+SH+'</button>'+(adm&&!SA?'<button class="ic nb inst" onclick="inst()">'+INS+'</button>':'');
  if(adm)h+='<button class="ic bgpen" onclick="tm(2)">'+PEN+'</button>'+(menu==2?'<div class="fm" style="top:calc(14px + env(safe-area-inset-top));left:56px">'+mn(2)+'</div>':'')+'<div class="sl"><span>Flou</span><input type="range" min="0" max="100" value="'+A.blur+'" oninput="bl(this.value)" onchange="save({blur:+this.value})"></div>';
