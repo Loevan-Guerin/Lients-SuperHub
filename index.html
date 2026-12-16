@@ -72,7 +72,10 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.18),0 
 .list .music{grid-template-columns:1fr}.list .music .lk{min-height:68px;font-size:19px}.list .music .lk svg{width:34px;height:34px}.list .soc .lk{width:70px;min-height:70px}.list .soc .lk svg{width:32px;height:32px}
 .row2{display:flex;gap:8px;margin-top:20px}.row2 input{flex:1}
 input[type=checkbox]{width:auto;padding:0;accent-color:#fff;flex:none}
-.evt{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--soft);text-align:left}
+.evw{position:fixed;left:14px;top:calc(72px + env(safe-area-inset-top) + 20%);z-index:5;width:36px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700}
+.evsw{position:relative;width:26px;height:46px;border-radius:13px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:background .2s}
+.evsw i{position:absolute;left:2px;bottom:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .2s}
+.evsw.on{background:#34c759}.evsw.on i{transform:translateY(-20px)}
 input{min-width:0;background:rgba(255,255,255,.1);border:1.5px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:500 14px Montserrat;width:100%}
 .btn{background:#fff;color:#111;border:0;border-radius:12px;padding:0 16px;font:700 14px Montserrat;cursor:pointer;min-height:44px}
 .gate{position:relative;z-index:3;max-width:340px;margin:20vh auto 0;padding:0 22px;display:flex;flex-direction:column;gap:12px}.gate h2{font-size:20px;margin:0}
@@ -120,6 +123,8 @@ const FT='<footer class="ft"><img src="/icon-192.png" alt="" style="width:22px;h
 const SI={spotify:['spotify','1DB954'],deezer:['deezer','A238FF'],apple:['applemusic','FA243C'],sc:['soundcloud','FF5500'],yt:['youtube','FF0000'],ytm:['youtubemusic','FF0000']};
 function logo(k){const x=SI[k];return x?'<img src="https://cdn.simpleicons.org/'+x[0]+'/'+x[1]+'" alt="" onerror="lf(this,\''+k+'\')">':(ICON[k]||ICON.gen)}
 function lf(i,k){i.outerHTML=ICON[k]}
+function evSw(){return '<div class="evw"><button class="evsw'+(A.events_on===false?'':' on')+'" onclick="togEv()" aria-label="Événements de fête"><i></i></button><span>Fête</span></div>'}
+function togEv(){const v=A.events_on===false;save({events_on:v});const b=document.querySelector('.evsw');if(b)b.classList.toggle('on',v);if(window.Evt)Evt.apply(A)}
 function fav(u){let h='';try{h=new URL(u).hostname}catch(e){}return '<img src="https://icons.duckduckgo.com/ip3/'+h+'.ico" alt="" data-h="'+h+'" style="width:26px;height:26px;border-radius:6px" onerror="fe(this)">'}
 function fe(i){if(!i.dataset.s){i.dataset.s=1;i.src='https://www.google.com/s2/favicons?sz=64&domain='+i.dataset.h}else i.outerHTML=ICON.gen}
 const OP='<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>';let A=null,AR=[],mode='pub',cred=null,menu=0,addRel=0,P={},timer,_cb;
@@ -214,6 +219,7 @@ function page(){
  const bt=L.map((l,i)=>l.z==='btn'?it(l,i):'').join(''),ic=L.map((l,i)=>l.z==='ico'?it(l,i):'').join('')+(A.contact_email?'<div class="it"><a class="lk" href="mailto:'+esc(A.contact_email)+'">'+ICON.mail+'</a></div>':'');
  let h='<button class="ic nb share" onclick="share()">'+SH+'</button>'+(adm&&!SA?'<button class="ic nb inst" onclick="inst()">'+INS+'</button>':'');
  if(adm)h+='<button class="ic bgpen" onclick="tm(2)">'+PEN+'</button>'+(menu==2?'<div class="fm" style="top:calc(14px + env(safe-area-inset-top));left:56px">'+mn(2)+'</div>':'')+'<div class="sl"><span>Flou</span><input type="range" min="0" max="100" value="'+A.blur+'" oninput="bl(this.value)" onchange="save({blur:+this.value})"></div>';
+ if(adm)h+=evSw();
  h+='<main class="'+(adm?'adm ':'')+(R?'':'list')+'"><div class="rel av"><div id="av" class="avatar"></div>'+(adm?'<button class="ic" onclick="tm(1)">'+PEN+'</button>':'')+'</div>'+(menu==1?mn(1):'');
  if(adm||A.name)h+='<div class="nmw"><h1 id="nm" class="ph'+(adm?' ed':'')+'" data-ph="Ton nom" data-k="name"'+E+'>'+esc(A.name)+'</h1></div>';
  if(adm||A.description)h+='<div><p class="desc ph'+(adm?' ed':'')+'" data-ph="Courte description" data-k="description"'+E+'>'+esc(A.description)+'</p></div>';
@@ -225,7 +231,7 @@ function page(){
  if(bt||adm)h+='<div class="music'+(L.filter(l=>l.z==='btn').length>3?' two':'')+'" style="margin-top:'+(R?22:30)+'px">'+bt+'</div>';
  if(bt&&ic)h+='<hr class="sep">';
  if(ic)h+='<div class="soc">'+ic+'</div>';
- if(adm)h+='<div class="row2"><input id="nl" placeholder="Coller un lien (Spotify, Instagram…)"><button class="btn" onclick="addL()">Ajouter</button></div>'+'<label class="evt"><input type="checkbox" '+(A.events_on===false?'':'checked')+' onchange="save({events_on:this.checked});window.Evt&&Evt.apply(A)"> Événements de fête (neige, animations…)</label>';
+ if(adm)h+='<div class="row2"><input id="nl" placeholder="Coller un lien (Spotify, Instagram…)"><button class="btn" onclick="addL()">Ajouter</button></div>';
  $('app').innerHTML=h+'</main>'+FT;
  if(A.photo_url)$('av').style.backgroundImage='url("'+A.photo_url+'")';
  fx();if(window.Evt)Evt.apply(A)}

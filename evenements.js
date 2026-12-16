@@ -7,9 +7,10 @@ const EV=[{id:'noel',from:[12,1],to:[1,5],snow:22,man:true}];
 const CAP='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 16" preserveAspectRatio="none"><path d="M0 9C0 4 6 2 14 2L86 2C94 2 100 4 100 9C100 12 97 13 94 12C91 11 90 15 85 15C80 15 79 11 73 11C67 11 66 14 60 14C54 14 53 10 47 10C41 10 40 15 34 15C28 15 27 11 21 12C16 13 14 14 10 13C4 12 0 12 0 9Z" fill="#fff"/></svg>')+'")';
 
 const CSS=`
-body.evt-noel .it::before{content:"";position:absolute;left:9px;right:9px;top:-8px;height:16px;background:${CAP} center/100% 100% no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+body.evt-noel .it::before{content:"";position:absolute;left:9px;right:9px;top:-5px;height:16px;background:${CAP} center/100% 100% no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+body.evt-noel .music .it::before{left:24px;right:24px}
 .music.evt-man{padding-top:34px}
-.sm{position:absolute;right:0;top:-36px;width:70px;height:42px;pointer-events:none;z-index:4;overflow:visible}
+.sm{position:absolute;right:24px;top:-34px;width:70px;height:42px;pointer-events:none;z-index:4;overflow:visible}
 .sm-up,.sm-head,.sm-ar,.sm-al,.sm-fc,.sm-pile,.sm-ch{transform-box:view-box}
 .sm-up{transform-origin:80px 38px;animation:smu 11s infinite}
 .sm-head{transform-origin:80px 23px;animation:smh 11s infinite}
