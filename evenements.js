@@ -7,8 +7,8 @@ const EV=[{id:'noel',from:[12,1],to:[1,5],snow:22,man:true}];
 const CAP='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10C2 5 7 2 14 2L86 2C93 2 98 5 100 10C98 11 95 11 92 10C88 9 87 12 82 12C77 12 76 9 70 9C64 9 63 11 57 11C51 11 50 8.5 44 8.5C38 8.5 37 11.5 31 11.5C25 11.5 24 9 18 9.5C13 10 10 11 6 10.5C3 10 1 10.5 0 10Z" fill="#fff"/></svg>')+'")';
 
 const CSS=`
-body.evt-noel .it::before{content:"";position:absolute;left:8px;right:8px;top:-4px;height:12px;background:${CAP} center/100% 100% no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-body.evt-noel .soc .it::before{left:8px;right:8px;top:-4px;height:10px}
+body.evt-noel .it::before{content:"";position:absolute;left:8px;right:8px;top:-6.5px;height:12px;background:${CAP} center/100% 100% no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+body.evt-noel .soc .it::before{left:8px;right:8px;top:-3px;height:7px}
 .music.evt-man{padding-top:34px}
 .sm{position:absolute;right:24px;top:-34px;width:70px;height:42px;pointer-events:none;z-index:4;overflow:visible}
 .sm-up,.sm-head,.sm-ar,.sm-al,.sm-fc,.sm-pile,.sm-ch{transform-box:view-box}
