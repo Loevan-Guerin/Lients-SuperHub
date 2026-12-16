@@ -4,11 +4,13 @@
 const EV=[{id:'noel',from:[12,1],to:[1,5],snow:22,man:true}];
 
 /* Neige posée sur les boutons : dessus lisse et arrondi, dessous ondulé */
-const CAP='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10C2 5 7 2 14 2L86 2C93 2 98 5 100 10C98 11 95 11 92 10C88 9 87 12 82 12C77 12 76 9 70 9C64 9 63 11 57 11C51 11 50 8.5 44 8.5C38 8.5 37 11.5 31 11.5C25 11.5 24 9 18 9.5C13 10 10 11 6 10.5C3 10 1 10.5 0 10Z" fill="#fff"/></svg>')+'")';
+const CAP='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 10C2 5.5 7 3 14 2.5C24 1.5 30 .8 40 1.6C50 2.4 56 .9 66 1.4C76 1.9 82 3.2 86 2.6C93 2.2 98 5.5 100 10C98 11 95 11 92 10C88 9 87 12 82 12C77 12 76 9 70 9C64 9 63 11 57 11C51 11 50 8.5 44 8.5C38 8.5 37 11.5 31 11.5C25 11.5 24 9 18 9.5C13 10 10 11 6 10.5C3 10 1 10.5 0 10Z" fill="#fff"/></svg>')+'")';
+/* petites icônes : un petit monticule bosselé dont le dessus épouse le coin arrondi du bouton */
+const CAP2='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 12" preserveAspectRatio="none"><path d="M0 9.5C1 6.2 4 4 8 3.2C11 2.6 12.5 1.2 16 1.2C19 1.2 20 2.6 23 2.4C27 2.2 28 1 32 1.5C36 2 40 4.6 42 9.5C41 10.8 39.5 10.6 38 9.6C36.5 8.6 35.5 9.4 33.5 8.4C31 7.2 30 8.4 27.5 8C25 7.6 24 8.8 21.5 8.4C19 8 18 7.2 15.5 7.8C13 8.4 12 9.6 9.5 9.8C7 10 6 8.9 4 9.8C2.5 10.4 1 10.6 0 9.5Z" fill="#fff"/></svg>')+'")';
 
 const CSS=`
 body.evt-noel .it::before{content:"";position:absolute;left:8px;right:8px;top:-6.5px;height:12px;background:${CAP} center/100% 100% no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-body.evt-noel .soc .it::before{left:8px;right:8px;top:-3px;height:7px}
+body.evt-noel .soc .it::before{left:8px;right:8px;top:-5px;height:12px;background-image:${CAP2}}
 .music.evt-man{padding-top:34px}
 .sm{position:absolute;right:24px;top:-34px;width:70px;height:42px;pointer-events:none;z-index:4;overflow:visible}
 .sm-up,.sm-head,.sm-ar,.sm-al,.sm-fc,.sm-pile,.sm-ch{transform-box:view-box}
