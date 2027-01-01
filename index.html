@@ -113,10 +113,10 @@ input[type=color]{width:100%;height:46px;border:0;border-radius:12px;background:
 .big{min-height:84px;border-radius:20px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 17px "Barlow Semi Condensed";cursor:pointer}.big.on{background:#fff;color:#111}
 .disp{position:fixed;top:calc(14px + env(safe-area-inset-top));right:102px;z-index:5}
 .sv{position:relative;z-index:2;max-width:440px;margin:calc(0px - env(safe-area-inset-top)) auto 0;color:var(--fg);min-height:100vh;padding-bottom:120px;overflow:hidden}
-.hero{height:380px;position:relative}
-.hp{position:absolute;inset:0;background:#333 center/cover;-webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.18) 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.18) 88%,transparent 100%)}
+.hero{aspect-ratio:3/4;position:relative}
+.hp{position:absolute;inset:0;background:#333 center/cover;-webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.964) 38%,rgba(0,0,0,.867) 46%,rgba(0,0,0,.728) 54%,rgba(0,0,0,.564) 62%,rgba(0,0,0,.394) 70%,rgba(0,0,0,.236) 78%,rgba(0,0,0,.104) 86%,rgba(0,0,0,.028) 93%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.964) 38%,rgba(0,0,0,.867) 46%,rgba(0,0,0,.728) 54%,rgba(0,0,0,.564) 62%,rgba(0,0,0,.394) 70%,rgba(0,0,0,.236) 78%,rgba(0,0,0,.104) 86%,rgba(0,0,0,.028) 93%,transparent 100%)}
 .nmS{position:absolute;left:50%;transform:translateX(-50%);text-align:center;width:min-content;top:calc(env(safe-area-inset-top) + 2px);z-index:1;margin:0;font-weight:800;text-transform:uppercase;white-space:normal;line-height:1;letter-spacing:0;line-height:.95;color:var(--fg);opacity:.9;caret-color:var(--fg);outline:0}
-.sv .cta{padding:0 16px;margin-top:-10px;position:relative;z-index:2}
+.sv .cta{padding:0 16px;margin-top:-70px;position:relative;z-index:2}
 .sv .mg{padding:16px 16px 0;margin-top:0}
 .sv .mg .it:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 .sv .soc{padding:18px 16px 0}
@@ -235,7 +235,7 @@ function crop(f,w,h,q,round,cb){const r=new FileReader();r.onload=()=>{const im=
  $('zm').oninput=e=>{z=+e.target.value;pv()};
  $('okc').onclick=()=>{const o=document.createElement('canvas');o.width=w;o.height=h;draw(o.getContext('2d'),w,h);cb(o.toDataURL('image/jpeg',q));cm()};
  pv()};im.src=r.result};r.readAsDataURL(f)}
-function pick(t){menu=0;const f=$('file');f.onchange=e=>{const x=e.target.files[0];if(!x)return;if(t==1)crop(x,480,480,.85,true,d=>{save({photo_url:d});page()});else if(t==3)crop(x,800,900,.8,false,d=>{save({photo_url:d});page()});else crop(x,800,1400,.7,false,d=>{save({bg_url:d});page()});f.value=''};f.click()}
+function pick(t){menu=0;const f=$('file');f.onchange=e=>{const x=e.target.files[0];if(!x)return;if(t==1)crop(x,480,480,.85,true,d=>{save({photo_url:d});page()});else if(t==3)crop(x,780,1040,.78,false,d=>{save({photo_url:d});page();avgBottom(d,askCol)});else crop(x,800,1400,.7,false,d=>{save({bg_url:d});page()});f.value=''};f.click()}
 function clr(t){menu=0;ask('Voulez-vous vraiment supprimer '+(t==1?'la photo de profil':'l’image de fond')+' ?',()=>{save(t==1?{photo_url:''}:{bg_url:''});page()})}
 function share(){const u=location.origin+'/'+A.public_slug;if(navigator.share)navigator.share({url:u,title:A.name||''}).catch(()=>{});else cp(A.public_slug)}
 /* ---------- nouvelle sortie ---------- */
@@ -290,6 +290,8 @@ const tbb=(i,l,f)=>'<button class="tbb" onclick="'+f+'"><b>'+i+'</b><small>'+l+'
 function bar(st){return '<div class="tbar">'+(st?tbb('📷','Photo','pick(3)')+tbb('🎨','Couleurs','mCol()')+tbb('✉️','E-mail','mMail()'):tbb('📷','Photo','mPhoto()')+tbb('🌫','Flou','mBlur()'))+tbb('🖼','Affichage','mLay()')+'<button class="tbb fete'+(A.events_on===false?'':' on')+'" onclick="togEv()"><span class="swt"><span class="knob"></span></span><small>Fête</small></button></div>'}
 function mPhoto(){mod('<h3>Quelle photo changer ?</h3><button class="big" onclick="cm();pick(1)">Photo de profil</button><button class="big" onclick="cm();pick(2)">Photo de fond (bannière)</button><button class="dl sm" onclick="cm();clr(2)">Supprimer la photo de fond</button>')}
 function mBlur(){mod('<h3>Flou de la photo de fond</h3><input type="range" min="0" max="100" value="'+A.blur+'" oninput="bl(this.value)" onchange="save({blur:+this.value})"><div class="bt"><button class="pr" onclick="cm()">OK</button></div>')}
+function avgBottom(src,cb){const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=40;c.height=40;const x=c.getContext('2d');x.drawImage(i,0,i.height*.86,i.width,i.height*.14,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let r=0,g=0,b=0,n=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2];n++}const h=v=>('0'+Math.round(v/n).toString(16)).slice(-2);cb('#'+h(r)+h(g)+h(b))};i.src=src}
+function askCol(h){window._hc=h;mod('<h3>Couleur de la page</h3><p style="font-size:14px">Le bas de ta photo a cette couleur. L’utiliser comme fond rend le fondu presque invisible.</p><div style="height:48px;border-radius:12px;background:'+h+'"></div><div class="bt"><button onclick="cm()">Garder la mienne</button><button class="pr" onclick="cm();save({bg_color:_hc});page()">Utiliser cette couleur</button></div>')}
 function setL(v){save({layout:v});cm();page()}
 function mLay(){mod('<h3>Affichage de ma page</h3><button class="big'+(A.layout==='styl'?'':' on')+'" onclick="setL(\'default\')">Par défaut</button><button class="big'+(A.layout==='styl'?' on':'')+'" onclick="setL(\'styl\')">Stylisé</button><label>Mes informations sont les mêmes dans les deux affichages.</label>')}
 function mCol(){mod('<h3>Couleurs de la page</h3><label>Couleur de fond</label><input type="color" value="'+(A.bg_color||'#2b1a14')+'" oninput="A.bg_color=this.value;cvr()" onchange="save({bg_color:this.value})"><label class="row"><input type="checkbox" '+(A.text_auto===false?'':'checked')+' onchange="save({text_auto:this.checked});page();mCol()"> Couleur des textes automatique</label>'+(A.text_auto===false?'<label>Couleur des textes</label><input type="color" value="'+(A.text_color||'#ffffff')+'" oninput="A.text_color=this.value;cvr()" onchange="save({text_color:this.value})">':'')+'<div class="bt"><button class="pr" onclick="cm()">OK</button></div>')}
